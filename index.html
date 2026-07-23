@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta – Matriz de Habilidades CIE</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #f5f5f5; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 32px 16px; }
+  .card { background: #fff; border-radius: 20px; padding: 40px; max-width: 720px; width: 100%; box-shadow: 0 8px 40px rgba(0,0,0,0.10); }
+  .header-band { background: #FFE600; border-radius: 14px; padding: 18px 22px; margin-bottom: 24px; display: flex; align-items: center; gap: 14px; }
+  .meli-logo { font-size: 28px; font-weight: 800; color: #333; letter-spacing: -1px; }
+  .meli-logo span { color: #3483FA; }
+  .header-text h2 { font-size: 15px; font-weight: 700; color: #333; }
+  .header-text p { font-size: 12px; color: #555; margin-top: 2px; }
+  .quote-block { background: #F0F7FF; border-left: 4px solid #3483FA; border-radius: 0 10px 10px 0; padding: 12px 16px; margin-bottom: 28px; }
+  .quote-block p { color: #3483FA; font-size: 14px; font-weight: 600; }
+  .grid-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .grid-table thead tr th { padding: 10px 6px; font-size: 12px; color: #999; font-weight: 600; text-align: center; }
+  .grid-table thead tr th:first-child { text-align: left; width: 45%; }
+  .scale-head { background: #3483FA; color: #fff; border-radius: 8px; padding: 8px 6px; font-size: 12px; font-weight: 700; }
+  .grid-table tbody tr { border-bottom: 1px solid #f0f0f0; transition: background 0.15s; }
+  .grid-table tbody tr:hover { background: #fafcff; }
+  .grid-table tbody tr:last-child { border-bottom: none; }
+  .q-cell { padding: 16px 8px 16px 0; }
+  .q-tag { display: inline-block; background: #3483FA; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 20px; margin-bottom: 6px; }
+  .q-label { font-size: 14px; font-weight: 600; color: #333; line-height: 1.4; }
+  .radio-cell { text-align: center; padding: 16px 6px; }
+  .radio-cell input[type="radio"] { display: none; }
+  .radio-cell label { width: 40px; height: 40px; border: 2px solid #e0e0e0; background: #fafafa; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #555; cursor: pointer; transition: all 0.18s ease; margin: 0 auto; }
+  .radio-cell input[type="radio"]:checked + label { background: #3483FA; border-color: #3483FA; color: #fff; box-shadow: 0 4px 12px rgba(52,131,250,0.35); transform: translateY(-2px); }
+  .radio-cell label:hover { border-color: #3483FA; background: #F0F7FF; }
+  .emoji-header { font-size: 18px; }
+  .scale-labels-row th { font-size: 10px; color: #bbb; font-weight: 500; padding-bottom: 8px; }
+  .submit-row { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-top: 8px; }
+  .progress-text { font-size: 12px; color: #aaa; }
+  .btn { padding: 13px 32px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s ease; }
+  .btn-primary { background: #3483FA; color: white; box-shadow: 0 4px 14px rgba(52,131,250,0.3); }
+  .btn-primary:hover { background: #2968c8; transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+  .thanks { display: none; text-align: center; padding: 20px 0; animation: fadeIn 0.5s ease; }
+  .thanks.show { display: block; }
+  .checkmark { width: 80px; height: 80px; background: #FFE600; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 16px; box-shadow: 0 8px 24px rgba(255,230,0,0.4); }
+  .thanks h2 { color: #333; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .thanks p { color: #777; font-size: 14px; line-height: 1.5; }
+  .divider { border: none; border-top: 2px dashed #eee; margin: 32px 0; }
+  .live-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .live-title h3 { font-size: 14px; font-weight: 700; color: #333; text-transform: uppercase; letter-spacing: 1px; }
+  .live-badge { background: #3483FA; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+  .total-badge { background: #FFE600; color: #333; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+  .result-row { margin-bottom: 22px; }
+  .result-row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .result-row-label { font-size: 13px; font-weight: 600; color: #444; }
+  .result-row-avg { font-size: 13px; font-weight: 800; color: #3483FA; }
+  .bars { display: flex; gap: 6px; align-items: flex-end; height: 70px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .bar { width: 100%; background: #e8f0fe; border-radius: 6px 6px 0 0; transition: height 0.6s ease; min-height: 4px; }
+  .bar.filled { background: linear-gradient(180deg, #3483FA, #60a5fa); }
+  .bar-count { font-size: 10px; color: #aaa; font-weight: 600; min-height: 14px; }
+  .bar-num { font-size: 10px; color: #999; font-weight: 700; }
+  .overall { background: #FFE600; border-radius: 14px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+  .overall-label { font-size: 14px; font-weight: 700; color: #333; }
+  .overall-score { font-size: 32px; font-weight: 800; color: #333; }
+  .overall-sub { font-size: 11px; color: #555; margin-top: 2px; }
+  .no-data { text-align: center; color: #ccc; font-size: 13px; padding: 20px 0; }
+  .loading { text-align: center; color: #aaa; font-size: 13px; padding: 20px 0; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- ENCUESTA -->
+  <div id="survey-section">
+    <div class="header-band">
+      <div class="meli-logo">meli<span>.</span></div>
+      <div class="header-text">
+        <h2>Matriz de Habilidades CIE</h2>
+        <p>Anónima · 4 preguntas · 1 minuto</p>
+      </div>
+    </div>
+    <div class="quote-block">
+      <p>🏆 "Las oportunidades se dan en base al mérito"</p>
+    </div>
+    <table class="grid-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="emoji-header">😕</th><th class="emoji-header">😐</th><th class="emoji-header">🙂</th><th class="emoji-header">😊</th><th class="emoji-header">🤩</th>
+        </tr>
+        <tr class="scale-labels-row">
+          <th></th>
+          <th class="scale-head">1</th><th class="scale-head">2</th><th class="scale-head">3</th><th class="scale-head">4</th><th class="scale-head">5</th>
+        </tr>
+        <tr class="scale-labels-row">
+          <th></th><th>Para nada</th><th></th><th></th><th></th><th>Totalmente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="q-cell"><div class="q-tag">Crecimiento</div><div class="q-label">¿Sientes que sabes hacia dónde enfocarte para crecer? 🌟</div></td>
+          <td class="radio-cell"><input type="radio" name="q1" id="q1-1" value="1"><label for="q1-1">1</label></td>
+          <td class="radio-cell"><input type="radio" name="q1" id="q1-2" value="2"><label for="q1-2">2</label></td>
+          <td class="radio-cell"><input type="radio" name="q1" id="q1-3" value="3"><label for="q1-3">3</label></td>
+          <td class="radio-cell"><input type="radio" name="q1" id="q1-4" value="4"><label for="q1-4">4</label></td>
+          <td class="radio-cell"><input type="radio" name="q1" id="q1-5" value="5"><label for="q1-5">5</label></td>
+        </tr>
+        <tr>
+          <td class="q-cell"><div class="q-tag">Relevancia</div><div class="q-label">¿Las habilidades de la matriz te hacen destacar en tu trabajo? ⚡</div></td>
+          <td class="radio-cell"><input type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">1</label></td>
+          <td class="radio-cell"><input type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">2</label></td>
+          <td class="radio-cell"><input type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">3</label></td>
+          <td class="radio-cell"><input type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">4</label></td>
+          <td class="radio-cell"><input type="radio" name="q2" id="q2-5" value="5"><label for="q2-5">5</label></td>
+        </tr>
+        <tr>
+          <td class="q-cell"><div class="q-tag">Mérito</div><div class="q-label">¿Te motiva que las oportunidades son tuyas si las ganas con tu talento? 💪</div></td>
+          <td class="radio-cell"><input type="radio" name="q3" id="q3-1" value="1"><label for="q3-1">1</label></td>
+          <td class="radio-cell"><input type="radio" name="q3" id="q3-2" value="2"><label for="q3-2">2</label></td>
+          <td class="radio-cell"><input type="radio" name="q3" id="q3-3" value="3"><label for="q3-3">3</label></td>
+          <td class="radio-cell"><input type="radio" name="q3" id="q3-4" value="4"><label for="q3-4">4</label></td>
+          <td class="radio-cell"><input type="radio" name="q3" id="q3-5" value="5"><label for="q3-5">5</label></td>
+        </tr>
+        <tr>
+          <td class="q-cell"><div class="q-tag">Protagonismo</div><div class="q-label">¿Esta herramienta te da ganas de dar lo mejor y brillar en tu carrera? 🔥</div></td>
+          <td class="radio-cell"><input type="radio" name="q4" id="q4-1" value="1"><label for="q4-1">1</label></td>
+          <td class="radio-cell"><input type="radio" name="q4" id="q4-2" value="2"><label for="q4-2">2</label></td>
+          <td class="radio-cell"><input type="radio" name="q4" id="q4-3" value="3"><label for="q4-3">3</label></td>
+          <td class="radio-cell"><input type="radio" name="q4" id="q4-4" value="4"><label for="q4-4">4</label></td>
+          <td class="radio-cell"><input type="radio" name="q4" id="q4-5" value="5"><label for="q4-5">5</label></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="submit-row">
+      <span class="progress-text" id="progress-text">0 de 4 respondidas</span>
+      <button class="btn btn-primary" id="submit-btn" onclick="finish()" disabled>Enviar respuestas ✓</button>
+    </div>
+  </div>
+
+  <!-- GRACIAS -->
+  <div class="thanks" id="thanks-section">
+    <div class="checkmark">🙌</div>
+    <h2>¡Eres parte del cambio!</h2>
+    <p>Gracias por compartir tu opinión.<br>¡Juntos hacemos que el mérito sea real! 💜</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- RESULTADOS EN VIVO -->
+  <div class="live-title">
+    <h3>📊 Resultados en vivo</h3>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="total-badge" id="total-badge">0 respuestas</span>
+      <span class="live-badge">● En vivo</span>
+    </div>
+  </div>
+  <div id="live-area"><div class="loading">Cargando resultados... ⏳</div></div>
+</div>
+
+<script>
+  var STORAGE_KEY = 'encuesta_cie_meli_shared';
+  var answers = {};
+  var questions = ['Crecimiento 🌟','Relevancia ⚡','Mérito 💪','Protagonismo 🔥'];
+  var hasVoted = false;
+
+  document.querySelectorAll('input[type="radio"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      answers[parseInt(this.name.replace('q',''))] = parseInt(this.value);
+      var c = Object.keys(answers).length;
+      document.getElementById('progress-text').textContent = c + ' de 4 respondidas';
+      document.getElementById('submit-btn').disabled = c < 4;
+    });
+  });
+
+  async function finish() {
+    if (hasVoted) return;
+    hasVoted = true;
+    document.getElementById('submit-btn').disabled = true;
+
+    var newEntry = [answers[1], answers[2], answers[3], answers[4]];
+
+    // Guardar en storage compartido
+    try {
+      var existing = null;
+      try {
+        var res = await window.storage.get(STORAGE_KEY, true);
+        existing = JSON.parse(res.value);
+      } catch(e) { existing = []; }
+      existing.push(newEntry);
+      await window.storage.set(STORAGE_KEY, JSON.stringify(existing), true);
+    } catch(e) {
+      // fallback local
+      try {
+        var loc = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        loc.push(newEntry);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(loc));
+      } catch(e2) {}
+    }
+
+    document.getElementById('survey-section').style.display = 'none';
+    document.getElementById('thanks-section').classList.add('show');
+    loadAndRender();
+  }
+
+  async function loadAndRender() {
+    var allResponses = [];
+    try {
+      var res = await window.storage.get(STORAGE_KEY, true);
+      allResponses = JSON.parse(res.value);
+    } catch(e) {
+      try {
+        allResponses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch(e2) { allResponses = []; }
+    }
+    renderLive(allResponses);
+  }
+
+  function renderLive(allResponses) {
+    var total = allResponses.length;
+    document.getElementById('total-badge').textContent = total + (total === 1 ? ' respuesta' : ' respuestas');
+    var area = document.getElementById('live-area');
+
+    if (total === 0) {
+      area.innerHTML = '<div class="no-data">Aún no hay respuestas. ¡Sé el primero! 🚀</div>';
+      return;
+    }
+
+    var html = '';
+    var grandAvg = 0;
+
+    questions.forEach(function(q, qi) {
+      var counts = [0,0,0,0,0];
+      allResponses.forEach(function(r){ if(r[qi]) counts[r[qi]-1]++; });
+      var sum = counts.reduce(function(a,b,i){ return a+b*(i+1); },0);
+      var avg = (sum/total).toFixed(1);
+      grandAvg += parseFloat(avg);
+      var maxC = Math.max.apply(null, counts);
+
+      html += '<div class="result-row">';
+      html += '<div class="result-row-header"><span class="result-row-label">'+q+'</span><span class="result-row-avg">'+avg+' / 5</span></div>';
+      html += '<div class="bars">';
+      counts.forEach(function(c,i){
+        var h = maxC > 0 ? Math.max((c/maxC)*56, 4) : 4;
+        html += '<div class="bar-wrap">';
+        html += '<div class="bar-count">'+(c>0?c:'')+'</div>';
+        html += '<div class="bar '+(c>0?'filled':'')+'" style="height:'+h+'px"></div>';
+        html += '<div class="bar-num">'+(i+1)+'</div>';
+        html += '</div>';
+      });
+      html += '</div></div>';
+    });
+
+    var oa = (grandAvg/4).toFixed(1);
+    html += '<div class="overall">';
+    html += '<div><div class="overall-label">🏆 Promedio general</div><div class="overall-sub">'+total+' persona'+(total!==1?'s':'')+' respondieron</div></div>';
+    html += '<div class="overall-score">'+oa+' / 5</div>';
+    html += '</div>';
+
+    area.innerHTML = html;
+  }
+
+  // Cargar al inicio y refrescar cada 10 segundos
+  loadAndRender();
+  setInterval(loadAndRender, 10000);
+</script>
+</body>
+</html>
